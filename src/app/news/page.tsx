@@ -10,7 +10,7 @@ type NewsArticle = {
 };
 
 async function getIndonesiaNews(): Promise<NewsArticle[]> {
-  const apiKey = process.env.WORLD_NEWS_API_KEY;
+  const apiKey = process.env.NEXT_PUBLIC_WORLD_NEWS_API_KEY;
   if (!apiKey) throw new Error("WORLD_NEWS_API_KEY missing");
 
   const res = await fetch(
