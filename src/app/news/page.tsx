@@ -29,6 +29,9 @@ async function getIndonesiaNews(): Promise<NewsArticle[]> {
   }
   const news = [];
   const data = await res.json();
+  if (!data.top_news || data.top_news.length === 0) {
+    return [];
+  }
   news.push(...data.top_news?.[0]?.news);
   news.push(...data.top_news?.[1]?.news);
   news.push(...data.top_news?.[2]?.news);
@@ -50,6 +53,7 @@ export default async function NewsPage() {
           </span>
         </p>
       </header>
+      {news.length === 0 && <p>News not found</p>}
       <ul className="space-y-6">
         {news.map((item, index) => (
           <li
